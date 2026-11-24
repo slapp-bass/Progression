@@ -6,6 +6,7 @@
 #include <vector>
 #include "Instruments.h"
 #include <string>
+#include <iostream>
 
 namespace cnv{
     MidiConvert::MidiConvert(){
@@ -53,8 +54,20 @@ namespace cnv{
     }
 
     void MidiConvert::makeChord(cnv::Chord chord){
+        int end_time = timePos+ 4*tpq;
         
+        std::vector<Note> notes = chord.get_notes();
+        for(auto it = notes.begin(); it != notes.end(); ++it){
+            makeNote(*it);
+        }
+        this->timePos += end_time;
+    }
 
-        
+    bool MidiConvert::makeFile(){
+        this->midifile.sortTracks();
+
+        bool success = this->midifile.write("progression.mid");
+
+        return success;
     }
 }

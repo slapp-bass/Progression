@@ -27,6 +27,8 @@ namespace cnv{
 
         void makeChord(cnv::Chord chord);
         void makeNote(cnv::Note note);
+
+        bool makeFile();
     };
 }
 
