@@ -33,4 +33,8 @@ namespace cnv {
     int Instruments::get_velocity(){
         return this->velocity;
     }
+
+    int Instruments::get_track(){
+        return this->track_num;
+    }
 }

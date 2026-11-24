@@ -19,6 +19,7 @@ namespace cnv{
 
             int get_channel();
             int get_velocity();
+            int get_track();
     };
 }
 

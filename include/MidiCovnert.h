@@ -25,8 +25,8 @@ namespace cnv{
         void addInstrument(std::string instrument);
         void addInstrument(std::string instrument, int vel);
 
-        void makeChord(cnv::Chord chord, int quarterNotes);
-        void makeNote(cnv::Note note, int quarterNotes);
+        void makeChord(cnv::Chord chord);
+        void makeNote(cnv::Note note);
     };
 }
 
