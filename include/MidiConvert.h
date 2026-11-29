@@ -1,7 +1,7 @@
 #ifndef _MIDICONVERT_H_
 #define _MIDICONVERT_H_
 
-#include "midifile.h"
+#include "MidiFile.h"
 #include "Chord.h"
 #include "Note.h"
 #include <vector>

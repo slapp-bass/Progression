@@ -1,11 +1,34 @@
 #include "Note.h"
 #include "Chord.h"
+#include "MidiConvert.h"
 
 #include <iostream>
 #include <string>
 #include <vector>
 
+
 int main(){
+
+    cnv::MidiConvert midi;
+
+    midi.addInstrument("temp");
+
+    cnv::Chord chord = cnv::Chord("C Major", 4);
+    cnv::Chord chord2 = cnv::Chord("Bb Major", 4);
+
+    midi.makeChord(chord);
+    midi.makeChord(chord2);
+
+    bool success = midi.makeFile();
+
+    if(success){
+        std::cout<<"File successfully created";
+    } else {
+        std::cout<<"There was an error somewhere";
+    }
+
+
+    return 0;
     // std::string sampleN = "G";
     // std::string sampleC = "C Major";
 
@@ -53,5 +76,5 @@ int main(){
     // for(auto it = notes4.begin(); it != notes4.end(); ++it){
     //     std::cout << it->get_output() << std::endl;
     // }
-    return 0;
+    //return 0;
 }

@@ -1,20 +1,19 @@
-#include "MidiCovnert.h"
+#include "MidiConvert.h"
 
-#include "midifile.h"
+#include "MidiFile.h"
 #include "Chord.h"
 #include "Note.h"
 #include <vector>
 #include "Instruments.h"
 #include <string>
-#include <iostream>
 
 namespace cnv{
     MidiConvert::MidiConvert(){
-        smf::MidiFile midifile;
         tpq = 480;
         timePos = 0;
         metatrack = 0;
         tempo = 120.0;
+        midifile.addTrack();
 
         midifile.setTicksPerQuarterNote(tpq);
         midifile.addTempo(metatrack, 0, tempo);
@@ -24,11 +23,11 @@ namespace cnv{
     }
 
     MidiConvert::MidiConvert(int tpq, double tempoInit){
-        smf::MidiFile midifile;
         this->tpq = tpq;
         timePos = 0;
         metatrack = 0;
         tempo = tempoInit;
+        midifile.addTrack();
 
         midifile.setTicksPerQuarterNote(tpq);
         midifile.addTempo(metatrack, 0, tempo);
@@ -60,7 +59,7 @@ namespace cnv{
         for(auto it = notes.begin(); it != notes.end(); ++it){
             makeNote(*it);
         }
-        this->timePos += end_time;
+        this->timePos = end_time;
     }
 
     bool MidiConvert::makeFile(){

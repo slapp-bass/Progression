@@ -32,4 +32,8 @@
 *.app
 
 #midi files
-.mid
+*.mid
+
+# Project build outputs
+main
+*.dSYM/
