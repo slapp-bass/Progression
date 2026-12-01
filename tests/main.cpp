@@ -9,15 +9,20 @@
 
 int main(){
 
-    cnv::MidiConvert midi;
+    cnv::MidiConvert midi = cnv::MidiConvert(480, 200);
 
-    midi.addInstrument("temp");
+    midi.addInstrument("piano");
 
     cnv::Chord chord = cnv::Chord("C Major", 4);
     cnv::Chord chord2 = cnv::Chord("Bb Major", 4);
+    cnv::Chord chord3 = cnv::Chord("Ab Major", 2);
+    cnv::Chord chord4 = cnv::Chord("F# Major", 5);
 
-    midi.makeChord(chord);
-    midi.makeChord(chord2);
+
+    midi.makeChord(chord, 4);
+    midi.makeChord(chord2, 2);
+    midi.makeChord(chord3, 8);
+    midi.makeChord(chord4, 4);
 
     bool success = midi.makeFile();
 

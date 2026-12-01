@@ -6,7 +6,8 @@
 
 namespace cnv {
     const std::unordered_map<std::string, int> Instruments::inst_channels = {
-        {"temp", 0}
+        {"temp", 0},
+        {"piano", 0}
     };
 
     Instruments::Instruments(){

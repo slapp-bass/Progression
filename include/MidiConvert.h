@@ -18,6 +18,9 @@ namespace cnv{
         double tempo;
         std::vector<cnv::Instruments> instrument_tracks;
 
+        void makeNote(cnv::Note note);
+        void makeNote(cnv::Note note, int rhythm);
+
         public:
         MidiConvert();
         MidiConvert(int tpq, double tempoInit);
@@ -26,7 +29,7 @@ namespace cnv{
         void addInstrument(std::string instrument, int vel);
 
         void makeChord(cnv::Chord chord);
-        void makeNote(cnv::Note note);
+        void makeChord(cnv::Chord chord, int rhythm);
 
         bool makeFile();
     };
